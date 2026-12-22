@@ -52,6 +52,26 @@
   min-height: 0;
 }
 
+/* ---------- panel shades ----------
+   Each panel sets --editor-bg for what's inside it, so CodeMirror and the console
+   pick up their own shade without extra code. */
+.editor-pane {
+  --editor-bg: var(--pane-editor);
+}
+
+.console-pane {
+  --editor-bg: var(--pane-output);
+}
+
+.compiler-pane {
+  --editor-bg: var(--pane-compiler);
+}
+
+.pane-head,
+.tabs {
+  background: var(--pane-head);
+}
+
 /* ---------- panel dividers ---------- */
 
 .splitter {

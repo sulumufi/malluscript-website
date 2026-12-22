@@ -5,6 +5,11 @@
   --panel: #101827;
   --panel-2: #152034;
   --editor-bg: #0e1522;
+  /* each playground panel gets its own shade: editor = focus, output = terminal */
+  --pane-editor: #121b2d;
+  --pane-output: #080d16;
+  --pane-compiler: #0d1421;
+  --pane-head: #141e31;
   --border: #22314a;
   --text: #ece4d0;
   --text-dim: #b4ad9b;
@@ -45,6 +50,10 @@
   --panel: #ffffff;
   --panel-2: #eef1f6;
   --editor-bg: #ffffff;
+  --pane-editor: #ffffff;
+  --pane-output: #f1f3f8;
+  --pane-compiler: #fafbfd;
+  --pane-head: #f6f7fa;
   --border: #d7dce7;
   --text: #1c2433;
   --text-dim: #4a5568;
