@@ -491,3 +491,19 @@ body.docs {
     font-size: 16px;
   }
 }
+
+/* the npm / GitHub buttons in the install section */
+.npm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.npm-links .btn {
+  text-decoration: none;
+}
+
+.docs .site-footer {
+  padding: 28px 16px 32px;
+  border-top: 1px solid var(--border);
+}
