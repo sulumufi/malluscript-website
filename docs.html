@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MalluScript documentation — every keyword, operator and built-in, with runnable examples." />
+    <meta name="theme-color" content="#0b111c" />
+    <link rel="icon" type="image/svg+xml" href="./src/assets/logo.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <script>
+      // Pick the theme before the page is drawn, so it never flashes the wrong one.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('malluscript:theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <title>MalluScript Docs</title>
+  </head>
+  <body class="docs">
+    <header class="topbar">
+      <a class="brand" href="./docs.html">
+        <img class="logo" src="./src/assets/logo.svg" alt="" width="36" height="36" />
+        <div>
+          <h1>MalluScript <span class="faint">Docs</span></h1>
+          <p class="tagline">Code ezhuthu, Malayalathil.</p>
+        </div>
+      </a>
+      <nav class="actions">
+        <button id="toc-toggle" class="btn ghost toc-toggle" type="button" aria-expanded="false" aria-controls="toc" aria-label="Contents"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="toc-toggle-label">Contents</span></button>
+        <button id="theme-btn" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Dark theme">
+          <span class="theme-switch-knob" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          </span>
+        </button>
+        <a class="btn primary" href="./" aria-label="Playground"><svg class="icon icon-filled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg><span class="btn-label">Playground</span></a>
+      </nav>
+    </header>
+
+    <div class="docs-layout">
+      <nav id="toc" class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#intro">Introduction</a></li>
+          <li><a href="#quick-start">Quick start</a></li>
+          <li><a href="#install">Install on your computer</a></li>
+          <li><a href="#word-order">Malayalam word order</a></li>
+          <li><a href="#basics">Basics</a></li>
+          <li><a href="#variables">Variables</a></li>
+          <li><a href="#types">Values &amp; types</a></li>
+          <li><a href="#operators">Operators</a></li>
+          <li><a href="#conditions">Conditions</a></li>
+          <li><a href="#loops">Loops</a></li>
+          <li><a href="#functions">Functions</a></li>
+          <li><a href="#lists">Lists</a></li>
+          <li><a href="#strings">Strings</a></li>
+          <li><a href="#objects">Objects</a></li>
+          <li><a href="#errors">Handling errors</a></li>
+          <li><a href="#builtins">Built-in functions</a></li>
+          <li><a href="#error-messages">Error messages</a></li>
+          <li><a href="#js-mapping">JavaScript → MalluScript</a></li>
+          <li><a href="#limits">Limits &amp; differences</a></li>
+          <li><a href="#vocabulary">Vocabulary</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+        </ol>
+      </nav>
+
+      <main class="content">
+        <!-- ============================================================ -->
+        <section id="intro">
+          <p class="eyebrow">MalluScript documentation</p>
+          <h2 class="title">Namaskaram! 🙏</h2>
+          <p class="lede">
+            MalluScript is a small programming language that works like JavaScript but is written in
+            <strong>Manglish</strong> — Malayalam words typed in English letters. Instead of
+            <code>console.log</code> you write <code>parayu</code> ("say"). Instead of <code>if</code> you write
+            <code>aanenkil</code> ("if it is"), and it comes <em>after</em> the condition, the way a Malayali would
+            say it.
+          </p>
+          <pre class="mallu">parayu("Namaskaram, Lokam!")
+
+vekku peru = "Unni"
+parayu(`Ente peru ${peru}`)</pre>
+          <p>
+            Every example on this page has a <strong>Odikku</strong> (run) button, so you can see its output right
+            here. <strong>Playground</strong> opens the example in the full editor, where you can change it.
+          </p>
+          <div class="callout">
+            <strong>Who is this for?</strong> Anyone who wants to learn programming in a language that sounds like
+            home, and JavaScript developers who want a laugh. If you know JavaScript, skip ahead to the
+            <a href="#js-mapping">JavaScript → MalluScript table</a>.
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="quick-start">
+          <h2>Quick start</h2>
+          <ol class="steps">
+            <li>Open the <a href="./">Playground</a>.</li>
+            <li>Write code in the editor on the left.</li>
+            <li>
+              Press <strong>Odikku</strong> or <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run it. Output
+              appears on the right.
+            </li>
+            <li>
+              Look at the <strong>JavaScript</strong> and <strong>Tokens</strong> tabs to see how MalluScript
+              understands your code.
+            </li>
+            <li>Press <strong>🔗 Share</strong> to copy a link that contains your code.</li>
+          </ol>
+          <p>
+            If a program runs forever, press <strong>⏹ Nirthu</strong> (stop). Your code is saved in the browser, so a
+            refresh won't lose it. Files use the extension <code>.ms</code>.
+          </p>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="install">
+          <h2>Install on your computer</h2>
+          <p>
+            MalluScript also runs in your terminal, like Python or Node. You need
+            <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> 18 or newer. Then install the
+            <code>mallu</code> command:
+          </p>
+          <pre class="shell"><span class="prompt">$ </span>npm install -g malluscript</pre>
+          <p>Write a program in a file ending in <code>.ms</code>, and run it:</p>
+          <pre class="shell"><span class="prompt">$ </span>mallu hello.ms
+Namaskaram, Lokam! 🙏</pre>
+          <h3>Commands</h3>
+          <table>
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>mallu file.ms</code></td><td>Runs a file. <code>chodikku</code> reads your answers from the keyboard.</td></tr>
+              <tr><td><code>mallu</code></td><td>Opens the REPL: type a line, press Enter, see the result straight away.</td></tr>
+              <tr><td><code>mallu js file.ms</code></td><td>Prints the JavaScript version of a file.</td></tr>
+              <tr><td><code>mallu -e 'parayu("hai")'</code></td><td>Runs one piece of code without a file.</td></tr>
+              <tr><td><code>mallu --help</code></td><td>Shows the help.</td></tr>
+            </tbody>
+          </table>
+          <h3>The REPL</h3>
+          <pre class="shell"><span class="prompt">$ </span>mallu
+<span class="prompt">mallu&gt; </span>vekku vila = 12
+<span class="prompt">mallu&gt; </span>vila * 3
+36
+<span class="prompt">mallu&gt; </span>oro i 1 muthal 2 vare {
+<span class="prompt">  ...&gt; </span>    parayu(`Chaya ${i}`)
+<span class="prompt">  ...&gt; </span>}
+Chaya 1
+Chaya 2
+<span class="prompt">mallu&gt; </span>.purathu</pre>
+          <p>
+            Variables stay between lines, and the value of an expression is shown in green. If you open a
+            <code>{</code>, the REPL keeps reading until you close it. Type <code>.purathu</code> or press
+            <kbd>Ctrl</kbd> + <kbd>D</kbd> to leave. In the REPL you can write <code>vekku</code> for the same name
+            again: the new value replaces the old one.
+          </p>
+          <div class="callout">
+            On your own computer there is <strong>no 10-second limit</strong>. If a loop never ends, press
+            <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop it. When a program fails, <code>mallu</code> shows the line with a
+            <code>^</code> under the problem and exits with code 1, so it works in scripts too.
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="word-order">
+          <h2>The big idea: Malayalam word order</h2>
+          <p>
+            English puts the condition after the word: <em>"<strong>if</strong> it rains, take an umbrella."</em>
+            Malayalam puts it first: <em>"mazha <strong>aanenkil</strong>, kuda edukku"</em> — "rain if-it-is, umbrella
+            take." MalluScript follows Malayalam:
+          </p>
+          <div class="compare">
+            <div>
+              <div class="compare-label">JavaScript</div>
+              <pre class="js">if (mazha) {
+  console.log("kuda edukku");
+}</pre>
+            </div>
+            <div>
+              <div class="compare-label">MalluScript</div>
+              <pre class="mallu" data-run="no">mazha aanenkil {
+    parayu("kuda edukku")
+}</pre>
+            </div>
+          </div>
+          <p>The same applies to loops. The condition comes first, then the keyword, then the block:</p>
+          <ul>
+            <li><code>x > 5 aanenkil { … }</code> — "x is more than 5, if so…"</li>
+            <li><code>x &lt; 10 ullidatholam { … }</code> — "x is under 10, as long as that's true…"</li>
+            <li><code>oro i 1 muthal 10 vare { … }</code> — "each i, from 1 to 10…"</li>
+          </ul>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="basics">
+          <h2>Basics</h2>
+
+          <h3 id="printing">Printing with <code>parayu</code></h3>
+          <p>
+            <code>parayu</code> ("say") prints a line. Give it several values and it puts a space between them.
+          </p>
+          <pre class="mallu">parayu("Hello")
+parayu("Randu", "vaakkukal", 2, sheri)
+parayu([1, 2, 3], { peru: "Appu" })</pre>
+
+          <h3 id="comments">Comments</h3>
+          <p>Comments are notes for humans. MalluScript ignores them.</p>
+          <pre class="mallu">// Ithu oru line comment
+
+/* Ithu
+   palla line
+   comment */
+parayu("Comments onnum print aavilla")</pre>
+
+          <h3 id="statements">Lines and semicolons</h3>
+          <p>
+            Each statement goes on its own line. Semicolons are optional; use them only if you want two statements on
+            one line.
+          </p>
+          <pre class="mallu">vekku a = 1
+vekku b = 2; vekku c = 3
+parayu(a + b + c)</pre>
+
+          <h3 id="names">Names</h3>
+          <p>
+            Variable and function names can use letters, digits, <code>_</code> and <code>$</code>, but can't start
+            with a digit. Names are case-sensitive: <code>peru</code> and <code>Peru</code> are different. Keywords
+            such as <code>vekku</code>, <code>il</code> or <code>um</code> can't be used as names.
+          </p>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="variables">
+          <h2>Variables: <code>vekku</code> and <code>urappa</code></h2>
+          <table>
+            <thead>
+              <tr><th>MalluScript</th><th>JavaScript</th><th>Meaning</th><th>Can it change?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="kw">vekku</code></td><td><code>let</code></td><td>"keep / put"</td><td>Yes</td></tr>
+              <tr><td><code class="kw">urappa</code></td><td><code>const</code></td><td>"for sure"</td><td>No</td></tr>
+            </tbody>
+          </table>
+          <pre class="mallu">vekku score = 10
+score = score + 5
+parayu(score)
+
+urappa PI = 3.14
+parayu(PI)</pre>
+          <p>Changing an <code>urappa</code> is an error:</p>
+          <pre class="mallu" data-expect="error">urappa PI = 3.14
+PI = 3</pre>
+          <p>
+            <code>vekku</code> without a value starts as <code>ariyilla</code> ("don't know"), but <code>urappa</code>
+            must be given a value straight away. <code>vekk</code> is a short form of <code>vekku</code>, the way people
+            actually say it.
+          </p>
+          <pre class="mallu">vekku x
+parayu(x)
+vekk y = 5
+parayu(y)</pre>
+
+          <h3 id="scope">Scope</h3>
+          <p>
+            A variable exists only inside the <code>{ }</code> block where it was created, and inside blocks nested
+            within it. A block can create its own variable with the same name, and that version hides the outer one
+            until the block ends.
+          </p>
+          <pre class="mallu">vekku x = "purathu"
+sheri aanenkil {
+    vekku x = "akathu"
+    parayu(x)
+}
+parayu(x)</pre>
+          <p>
+            You can't declare the same name twice in one block, and you can't assign to a name you never declared:
+          </p>
+          <pre class="mallu" data-expect="error">total = 5</pre>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="types">
+          <h2>Values &amp; types</h2>
+          <p><code>tharam(x)</code> ("type") tells you what kind of value something is.</p>
+          <table>
+            <thead>
+              <tr><th>Type (<code>tharam</code>)</th><th>Examples</th><th>JavaScript</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>sankhya</code> — number</td><td><code>42</code>, <code>3.14</code>, <code>-7</code>, <code>1_000_000</code></td><td>number</td></tr>
+              <tr><td><code>vaakku</code> — text (string)</td><td><code>"hello"</code>, <code>'hi'</code>, <code>`x is ${x}`</code></td><td>string</td></tr>
+              <tr><td><code>sheri/thettu</code> — true/false</td><td><code>sheri</code>, <code>thettu</code></td><td>boolean</td></tr>
+              <tr><td><code>onnumilla</code> — "nothing"</td><td><code>onnumilla</code></td><td><code>null</code></td></tr>
+              <tr><td><code>ariyilla</code> — "don't know"</td><td><code>ariyilla</code></td><td><code>undefined</code></td></tr>
+              <tr><td><code>list</code></td><td><code>[1, 2, 3]</code></td><td>array</td></tr>
+              <tr><td><code>vasthu</code> — object ("thing")</td><td><code>{ peru: "Appu" }</code></td><td>object</td></tr>
+              <tr><td><code>pani</code> — function</td><td><code>pani (x) { thirichu x }</code></td><td>function</td></tr>
+            </tbody>
+          </table>
+          <pre class="mallu">parayu(tharam(5), tharam("a"), tharam(sheri), tharam([]), tharam({}), tharam(onnumilla))</pre>
+
+          <h3 id="string-literals">Writing strings</h3>
+          <p>
+            Use double quotes <code>"…"</code> or single quotes <code>'…'</code>. Backticks <code>`…`</code> make a
+            <strong>template string</strong>: anything inside <code>${ }</code> is calculated and inserted, and the
+            string can span several lines.
+          </p>
+          <pre class="mallu">vekku item = "chaya"
+vekku vila = 12
+parayu("Oru " + item + " " + vila + " roopa")
+parayu(`Oru ${item} ${vila} roopa, randennam ${vila * 2}`)
+parayu("Line 1\nLine 2\t(tab)")
+parayu('Avan "kidu" ennu paranju')</pre>
+          <p>
+            Escapes: <code>\n</code> new line, <code>\t</code> tab, <code>\\</code> backslash, <code>\"</code> and
+            <code>\'</code> quotes.
+          </p>
+
+          <h3 id="truthiness">True-ish and false-ish values</h3>
+          <p>
+            Conditions don't need a real <code>sheri</code>/<code>thettu</code>. These values count as
+            <strong>false</strong>: <code>thettu</code>, <code>0</code>, <code>""</code> (empty text),
+            <code>onnumilla</code>, <code>ariyilla</code> and <code>NaN</code>. Everything else counts as true,
+            including empty lists <code>[]</code> and empty objects <code>{}</code>.
+          </p>
+          <pre class="mallu">vekku peru = ""
+peru aanenkil {
+    parayu("Peru undu")
+} allenkil {
+    parayu("Peru illa!")
+}</pre>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="operators">
+          <h2>Operators</h2>
+
+          <h3 id="arithmetic">Arithmetic</h3>
+          <table>
+            <thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td><code>+</code></td><td>add (or join text)</td><td><code>5 + 2</code></td><td><code>7</code></td></tr>
+              <tr><td><code>-</code></td><td>subtract</td><td><code>5 - 2</code></td><td><code>3</code></td></tr>
+              <tr><td><code>*</code></td><td>multiply</td><td><code>5 * 2</code></td><td><code>10</code></td></tr>
+              <tr><td><code>/</code></td><td>divide</td><td><code>5 / 2</code></td><td><code>2.5</code></td></tr>
+              <tr><td><code>%</code></td><td>remainder</td><td><code>5 % 2</code></td><td><code>1</code></td></tr>
+              <tr><td><code>**</code></td><td>power</td><td><code>5 ** 2</code></td><td><code>25</code></td></tr>
+            </tbody>
+          </table>
+          <p>
+            <code>+</code> adds two numbers. If <em>either</em> side is text, it joins them as text. Every other maths
+            operator needs numbers on both sides, so MalluScript tells you about mistakes instead of quietly producing
+            nonsense the way JavaScript can. Dividing by zero is an error, not <code>Infinity</code>.
+          </p>
+          <pre class="mallu">parayu(10 + 5, "10" + 5, "Score: " + 99)
+parayu(7 / 2, 7 % 2, 2 ** 10)</pre>
+          <pre class="mallu" data-expect="error">parayu("chaya" * 2)</pre>
+
+          <h3 id="comparison">Comparison</h3>
+          <table>
+            <thead><tr><th>Operator</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>==</code></td><td>equal (same type <em>and</em> value — like JavaScript's <code>===</code>)</td></tr>
+              <tr><td><code>!=</code></td><td>not equal</td></tr>
+              <tr><td><code>&lt;</code> <code>></code> <code>&lt;=</code> <code>>=</code></td><td>less / more than (numbers with numbers, or text with text)</td></tr>
+            </tbody>
+          </table>
+          <pre class="mallu">parayu(5 == 5, 5 == "5", 3 != 4)
+parayu(2 &lt; 10, "appam" &lt; "puttu")</pre>
+          <p>
+            <code>===</code> and <code>!==</code> also work, out of JavaScript habit, and mean exactly the same as
+            <code>==</code> and <code>!=</code>. Lists and objects are equal only if they are the <em>same</em> list or
+            object, not just similar-looking ones.
+          </p>
+
+          <h3 id="logic">Logic: <code>um</code>, <code>allel</code>, <code>alla</code></h3>
+          <table>
+            <thead><tr><th>MalluScript</th><th>Symbol</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code class="kw">um</code></td><td><code>&amp;&amp;</code></td><td>"and" — both must be true</td></tr>
+              <tr><td><code class="kw">allel</code></td><td><code>||</code></td><td>"or" — at least one must be true</td></tr>
+              <tr><td><code class="kw">alla</code></td><td><code>!</code></td><td>"not" — flips true and false</td></tr>
+            </tbody>
+          </table>
+          <pre class="mallu">vekku vayassu = 20
+vekku license = sheri
+parayu(vayassu >= 18 um license)
+parayu(vayassu &lt; 18 allel alla license)
+parayu(vayassu >= 18 &amp;&amp; !license)</pre>
+          <p>
+            Like JavaScript, <code>um</code> and <code>allel</code> stop as soon as they know the answer, and they
+            return one of the two values. That makes <code>allel</code> handy for defaults:
+          </p>
+          <pre class="mallu">vekku input = ""
+vekku peru = input allel "Athithi"
+parayu(peru)</pre>
+
+          <h3 id="assignment">Assignment shortcuts</h3>
+          <pre class="mallu">vekku x = 10
+x += 5     // x = x + 5
+x -= 3     // x = x - 3
+x *= 2     // x = x * 2
+x /= 4     // x = x / 4
+x %= 4     // x = x % 4
+x++        // add 1
+x--        // subtract 1
+parayu(x)
+
+vekku msg = "Hello"
+msg += ", Kerala"
+parayu(msg)</pre>
+
+          <h3 id="ternary">Choosing a value: <code>? :</code></h3>
+          <p><code>condition ? a : b</code> gives <code>a</code> if the condition is true, otherwise <code>b</code>.</p>
+          <pre class="mallu">vekku mark = 72
+parayu(mark >= 40 ? "Pass 🎉" : "Fail 😢")</pre>
+
+          <h3 id="precedence">Order of operations</h3>
+          <p>From strongest (done first) to weakest. Use brackets <code>( )</code> whenever you're unsure.</p>
+          <table>
+            <thead><tr><th>#</th><th>Operators</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>calls, members, indexes: <code>f()</code> <code>a.b</code> <code>a[0]</code>, and <code>x++</code> <code>x--</code></td></tr>
+              <tr><td>2</td><td>unary: <code>-x</code> <code>+x</code> <code>!x</code> <code>alla x</code> <code>++x</code> <code>--x</code></td></tr>
+              <tr><td>3</td><td><code>**</code> (right to left: <code>2 ** 3 ** 2</code> is <code>2 ** 9</code>)</td></tr>
+              <tr><td>4</td><td><code>*</code> <code>/</code> <code>%</code></td></tr>
+              <tr><td>5</td><td><code>+</code> <code>-</code></td></tr>
+              <tr><td>6</td><td><code>&lt;</code> <code>></code> <code>&lt;=</code> <code>>=</code></td></tr>
+              <tr><td>7</td><td><code>==</code> <code>!=</code></td></tr>
+              <tr><td>8</td><td><code>um</code> / <code>&amp;&amp;</code></td></tr>
+              <tr><td>9</td><td><code>allel</code> / <code>||</code></td></tr>
+              <tr><td>10</td><td><code>? :</code></td></tr>
+              <tr><td>11</td><td><code>=</code> <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="conditions">
+          <h2>Conditions: <code>aanenkil</code> / <code>allenkil</code></h2>
+          <p>
+            Write the condition, then <code>aanenkil</code> ("if it is"), then a block. Add <code>allenkil</code>
+            ("otherwise") for the other case. The shorter <code>enkil</code> works too.
+          </p>
+          <pre class="mallu">vekku mazha = sheri
+
+mazha aanenkil {
+    parayu("Kuda edukku ☔")
+} allenkil {
+    parayu("Sunglasses edukku 😎")
+}</pre>
+
+          <h3 id="else-if">Several choices</h3>
+          <p>Put another condition after <code>allenkil</code> to chain choices. They're checked from top to bottom.</p>
+          <pre class="mallu">vekku mark = 82
+
+mark >= 90 aanenkil {
+    parayu("A+ — Kidu!")
+} allenkil mark >= 75 aanenkil {
+    parayu("A — Nannayi")
+} allenkil mark >= 40 aanenkil {
+    parayu("Pass")
+} allenkil {
+    parayu("Adutha thavana nokkam")
+}</pre>
+          <div class="callout">
+            <strong>Common mistake:</strong> writing <code>aanenkil</code> first, like JavaScript's <code>if</code>.
+            MalluScript will remind you: <em>"aanenkil condition-inu SHESHAM aanu varendathu"</em> — "aanenkil comes
+            AFTER the condition."
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="loops">
+          <h2>Loops</h2>
+
+          <h3 id="while"><code>ullidatholam</code> — as long as</h3>
+          <p>Repeats the block for as long as the condition stays true. JavaScript calls this <code>while</code>.</p>
+          <pre class="mallu">vekku glass = 5
+glass > 0 ullidatholam {
+    parayu(glass, "glass payasam baaki")
+    glass--
+}
+parayu("Payasam theernnu! 😭")</pre>
+
+          <h3 id="range"><code>oro … muthal … vare</code> — counting</h3>
+          <p>
+            "<strong>oro</strong> i <strong>1 muthal 5 vare</strong>" means "each i, <em>from</em> 1 <em>to</em> 5." Both
+            ends are included. If the start is bigger than the end, it counts <strong>down</strong>.
+          </p>
+          <pre class="mallu">oro i 1 muthal 5 vare {
+    parayu(i, "x 9 =", i * 9)
+}
+
+oro n 3 muthal 1 vare {
+    parayu(n, "...")
+}
+parayu("🚀")</pre>
+          <p>The start and end can be any expressions that give numbers:</p>
+          <pre class="mallu">vekku list = ["a", "b", "c"]
+oro i 0 muthal list.neelam - 1 vare {
+    parayu(i, list[i])
+}</pre>
+
+          <h3 id="each"><code>oro … il</code> — each item</h3>
+          <p>
+            "<strong>oro</strong> pazham pazhangal <strong>il</strong>" means "each fruit <em>in</em> fruits." It works
+            on lists (each item), strings (each letter) and objects (each key).
+          </p>
+          <pre class="mallu">vekku pazhangal = ["chakka", "manga", "pazham"]
+oro pazham pazhangal il {
+    parayu("Enikku", pazham, "ishtamaanu")
+}
+
+oro aksharam "Kerala" il {
+    parayu(aksharam)
+}</pre>
+
+          <h3 id="break-continue"><code>mathi</code> and <code>vittekk</code></h3>
+          <p>
+            <code>mathi</code> ("enough") leaves the loop straight away. <code>vittekk</code> ("leave it") skips the
+            rest of this round and moves on to the next one.
+          </p>
+          <pre class="mallu">oro i 1 muthal 10 vare {
+    i == 8 aanenkil { mathi }
+    i % 2 == 0 aanenkil { vittekk }
+    parayu(i)
+}</pre>
+          <p>Both work only inside a loop.</p>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="functions">
+          <h2>Functions: <code>pani</code></h2>
+          <p>
+            A <code>pani</code> ("work / job") is a named piece of code you can run again and again.
+            <code>thirichu</code> ("back") sends a value back to whoever called it.
+          </p>
+          <pre class="mallu">pani koottu(a, b) {
+    thirichu a + b
+}
+
+parayu(koottu(2, 3))
+parayu(koottu(10, 20))</pre>
+
+          <h3 id="fn-details">Good to know</h3>
+          <ul>
+            <li>A <code>pani</code> without <code>thirichu</code> gives back <code>ariyilla</code>.</li>
+            <li>Arguments you leave out become <code>ariyilla</code>; extra arguments are ignored.</li>
+            <li>
+              Functions are <strong>hoisted</strong>: you can call a <code>pani</code> above the line where you wrote it.
+            </li>
+            <li><code>thirichu</code> on its own leaves the function early.</li>
+          </ul>
+          <pre class="mallu">parayu(namaskaram("Ammu"))
+
+pani namaskaram(peru) {
+    alla peru aanenkil {
+        thirichu "Namaskaram, aarenkilum!"
+    }
+    thirichu "Namaskaram, " + peru + "!"
+}
+
+parayu(namaskaram())</pre>
+
+          <h3 id="fn-values">Functions are values</h3>
+          <p>
+            You can store a <code>pani</code> in a variable, pass it to another function, or create one without a name.
+          </p>
+          <pre class="mallu">vekku double = pani (x) { thirichu x * 2 }
+
+pani randuThavana(f, x) {
+    thirichu f(f(x))
+}
+
+parayu(randuThavana(double, 5))
+parayu([1, 2, 3].maattu(pani (n) { thirichu n * n }))</pre>
+
+          <h3 id="closures">Closures</h3>
+          <p>A function remembers the variables around it, even after the outer function has finished.</p>
+          <pre class="mallu">pani counterUndakku() {
+    vekku count = 0
+    thirichu pani () {
+        count++
+        thirichu count
+    }
+}
+
+vekku next = counterUndakku()
+parayu(next(), next(), next())</pre>
+
+          <h3 id="recursion">Recursion</h3>
+          <p>A function can call itself. Always include a condition that stops it.</p>
+          <pre class="mallu">pani factorial(n) {
+    n &lt;= 1 aanenkil { thirichu 1 }
+    thirichu n * factorial(n - 1)
+}
+parayu(factorial(10))</pre>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="lists">
+          <h2>Lists</h2>
+          <p>
+            A list holds several values in order. Positions (indexes) start at <code>0</code>. Reading past the end
+            gives <code>ariyilla</code>.
+          </p>
+          <pre class="mallu">vekku sadya = ["choru", "sambar", "avial"]
+parayu(sadya[0], sadya[2], sadya[10])
+parayu("Ennam:", sadya.neelam)
+
+sadya[1] = "parippu"
+sadya.cherkku("payasam", "pappadam")
+parayu(sadya)</pre>
+
+          <h3 id="list-methods">List methods</h3>
+          <p>Use these with a dot after the list, for example <code>list.cherkku(4)</code>.</p>
+          <div data-ref="list"></div>
+          <pre class="mallu">vekku n = [5, 3, 8, 1]
+parayu(n.undo(8), n.evide(3), n.yojippikku(" | "))
+parayu(n.kashanam(1, 3))
+parayu(n.adukku())
+parayu(n.thirikku())
+parayu(n.edukku(), n)</pre>
+          <p>
+            <code>maattu</code> (map) builds a new list by changing every item. <code>arichedukku</code> (filter) keeps
+            only the items for which your function returns true. Both pass <code>(item, index)</code> to your function.
+          </p>
+          <pre class="mallu">vekku vila = [10, 25, 40, 5]
+parayu(vila.maattu(pani (x) { thirichu x * 2 }))
+parayu(vila.arichedukku(pani (x) { thirichu x >= 20 }))
+parayu(vila.maattu(pani (x, i) { thirichu `${i}: ₹${x}` }))</pre>
+          <p>
+            <code>adukku()</code> (sort) puts numbers in numeric order and everything else in text order. To choose
+            the order yourself, pass a function that returns a negative number if <code>a</code> should come first and
+            a positive one if <code>b</code> should:
+          </p>
+          <pre class="mallu">vekku scores = [40, 100, 7, 23]
+parayu(scores.adukku(pani (a, b) { thirichu b - a }))</pre>
+          <div class="callout">
+            <code>cherkku</code>, <code>edukku</code>, <code>adukku</code> and <code>thirikku</code> change the
+            original list. <code>maattu</code>, <code>arichedukku</code> and <code>kashanam</code> make a new one.
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="strings">
+          <h2>Strings (text)</h2>
+          <p>
+            Text works a lot like a list of letters: <code>.neelam</code> gives its length and <code>s[0]</code> its
+            first letter. Text can't be changed in place, so methods always return new text.
+          </p>
+          <div data-ref="string"></div>
+          <pre class="mallu">vekku s = "  Malayalam  "
+vekku clean = s.vrithiyakku()
+parayu(clean, clean.neelam, clean[0])
+parayu(clean.valuthakku(), clean.cheruthakku())
+parayu(clean.undo("yala"), clean.evide("yal"))
+parayu("chaya,kaapi,juice".murikku(","))
+parayu(clean.maattiyezhuthu("a", "A"))
+parayu("ha".aavarthikku(3), clean.kashanam(0, 4))</pre>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="objects">
+          <h2>Objects (<code>vasthu</code>)</h2>
+          <p>
+            An object groups named values together. Read and write them with a dot (<code>o.peru</code>) or with
+            brackets and text (<code>o["peru"]</code>). Reading a key that doesn't exist gives <code>ariyilla</code>.
+          </p>
+          <pre class="mallu">vekku aal = { peru: "Appu", vayassu: 12, "favourite food": "puttu" }
+parayu(aal.peru, aal["favourite food"], aal.phone)
+
+aal.vayassu += 1
+aal.naadu = "Thrissur"
+parayu(aal)
+parayu("Keys:", thakkol(aal), "Ennam:", neelam(aal))
+
+oro key aal il {
+    parayu(key, "→", aal[key])
+}</pre>
+          <p>
+            Shorthand: <code>{ peru }</code> is the same as <code>{ peru: peru }</code>. Objects can hold functions too:
+          </p>
+          <pre class="mallu">vekku peru = "Kuttan"
+vekku calc = {
+    peru,
+    koottu: pani (a, b) { thirichu a + b },
+}
+parayu(calc.peru, calc.koottu(2, 2))</pre>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="errors">
+          <h2>Handling errors: <code>nokku</code> / <code>pidi</code> / <code>eriyu</code></h2>
+          <p>
+            Put risky code in <code>nokku</code> ("try") and handle problems in <code>pidi</code> ("catch"). Use
+            <code>eriyu</code> ("throw") to raise your own error with any value.
+          </p>
+          <pre class="mallu">pani withdraw(balance, amount) {
+    amount > balance aanenkil {
+        eriyu "Account-il paisa illa!"
+    }
+    thirichu balance - amount
+}
+
+nokku {
+    parayu(withdraw(500, 200))
+    parayu(withdraw(500, 900))
+    parayu("Ithu print aavilla")
+} pidi (e) {
+    parayu("Pidichu:", e)
+}</pre>
+          <p>
+            <code>e</code> holds whatever you threw with <code>eriyu</code>. For a built-in error, such as dividing by
+            zero, it holds the error message as text. The <code>(e)</code> part is optional:
+          </p>
+          <pre class="mallu">nokku {
+    parayu(10 / 0)
+} pidi {
+    parayu("Enthoo pishaku patti, saaramilla.")
+}</pre>
+          <p>
+            Typing mistakes (syntax errors) are found before the program starts, so <code>nokku</code> can't catch them.
+          </p>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="builtins">
+          <h2>Built-in functions</h2>
+          <div data-ref="builtin"></div>
+
+          <h3 id="conversion">Converting values</h3>
+          <pre class="mallu">vekku txt = "42"
+parayu(sankhya(txt) + 1)
+parayu(vaakku(42) + 1)
+parayu(neelam("hello"), neelam([1, 2]))</pre>
+
+          <h3 id="input">Asking for input: <code>chodikku</code></h3>
+          <p>
+            <code>chodikku("question")</code> ("ask") pauses the program and waits for the user to type an answer. The
+            answer always comes back as <strong>text</strong>, so use <code>sankhya()</code> to turn it into a number.
+            On this page it opens a pop-up; in the playground it appears in the output panel.
+          </p>
+          <pre class="mallu" data-test="skip">vekku peru = chodikku("Ninte peru entha?")
+vekku vayassu = sankhya(chodikku("Vayassu?"))
+parayu(`Namaskaram ${peru}! Adutha kollam ${vayassu + 1} aakum.`)</pre>
+
+          <h3 id="random">Random numbers: <code>bhagyam</code></h3>
+          <p>
+            <code>bhagyam(1, 6)</code> ("luck") gives a whole number from 1 to 6, both included.
+            <code>bhagyam()</code> with nothing gives a decimal between 0 and 1.
+          </p>
+          <pre class="mallu">vekku dice = bhagyam(1, 6)
+parayu("Dice:", dice)
+dice == 6 aanenkil { parayu("Six! Bhagyavaan 🍀") }</pre>
+
+          <h3 id="waiting">Waiting: <code>kaathirikku</code></h3>
+          <p><code>kaathirikku(ms)</code> ("wait") pauses for the given number of milliseconds (1000 = 1 second).</p>
+          <pre class="mallu">oro i 3 muthal 1 vare {
+    parayu(i)
+    kaathirikku(300)
+}
+parayu("Go! 🏁")</pre>
+
+          <h3 id="math">Maths: <code>kanakku</code></h3>
+          <p><code>kanakku</code> ("maths") is a collection of maths tools. It uses the same names as JavaScript's <code>Math</code>.</p>
+          <table>
+            <thead><tr><th>Use</th><th>Gives</th></tr></thead>
+            <tbody>
+              <tr><td><code>kanakku.PI</code></td><td>3.14159…</td></tr>
+              <tr><td><code>kanakku.floor(x)</code> / <code>ceil(x)</code> / <code>round(x)</code></td><td>round down / up / to nearest</td></tr>
+              <tr><td><code>kanakku.abs(x)</code></td><td>value without the minus sign</td></tr>
+              <tr><td><code>kanakku.sqrt(x)</code> / <code>pow(x, y)</code></td><td>square root / x to the power y</td></tr>
+              <tr><td><code>kanakku.max(a, b, …)</code> / <code>min(a, b, …)</code></td><td>largest / smallest</td></tr>
+              <tr><td><code>kanakku.random()</code></td><td>decimal between 0 and 1</td></tr>
+            </tbody>
+          </table>
+          <pre class="mallu">parayu(kanakku.round(4.6), kanakku.floor(4.6), kanakku.sqrt(81))
+parayu(kanakku.max(3, 99, 42), kanakku.abs(-7), kanakku.PI)</pre>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="error-messages">
+          <h2>Error messages (and what they mean)</h2>
+          <p>
+            MalluScript reports problems in Thrissur-style Manglish. Each message starts with
+            <strong>Ezhuthil pishaku</strong> ("mistake in the writing"), meaning a syntax error found before running,
+            or <strong>Odumbol pishaku</strong> ("mistake while running"). In the playground, click an error to jump to
+            its line.
+          </p>
+          <table>
+            <thead><tr><th>You see</th><th>It means</th></tr></thead>
+            <tbody>
+              <tr><td><em>"x" aara? Ivane njan ariyilla.</em></td><td>"Who is x? I don't know this guy." The variable doesn't exist. Check the spelling; it suggests a close match.</td></tr>
+              <tr><td><em>"let" JavaScript aanu, gadi!</em></td><td>You wrote a JavaScript word. The message names the MalluScript word to use instead.</td></tr>
+              <tr><td><em>"PI" urappa aanu ishtaa, maattan pattilla!</em></td><td>You tried to change a constant.</td></tr>
+              <tr><td><em>"{" thurannu, pakshe "}" kaananilla</em></td><td>A block was opened but never closed. The line number points to the opening <code>{</code>.</td></tr>
+              <tr><td><em>"aanenkil" marannoo?</em></td><td>"Forgot aanenkil?" — there's a condition followed directly by <code>{</code>.</td></tr>
+              <tr><td><em>Poojyam (0) kondu harikkan pattilla</em></td><td>You divided by zero.</td></tr>
+              <tr><td><em>… oru pani alla</em></td><td>You called something that isn't a function.</td></tr>
+              <tr><td><em>"+" … koottan pattilla / sankhyakalkku maathram</em></td><td>The operator doesn't work with these types of value.</td></tr>
+              <tr><td><em>Ee loop nirthunnilla mwone…</em></td><td>The program ran for more than 10 seconds, so it was stopped. Probably an infinite loop.</td></tr>
+              <tr><td><em>stack niranju ishtaa!</em></td><td>"The stack is full." Too many nested function calls — usually recursion with no stopping condition.</td></tr>
+              <tr><td><em>Aarum pidichilla</em></td><td>"Nobody caught it." An <code>eriyu</code> happened outside any <code>nokku</code>.</td></tr>
+              <tr><td><em>".push" JavaScript aanu — ".cherkku" ennu ezhuthu</em></td><td>You used a JavaScript method name; the MalluScript one is suggested.</td></tr>
+            </tbody>
+          </table>
+          <pre class="mallu" data-expect="error">vekku amount = 100
+parayu(amout)</pre>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="js-mapping">
+          <h2>JavaScript → MalluScript</h2>
+          <p>The whole language on one table, for people who already know JavaScript.</p>
+          <div data-ref="all"></div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="limits">
+          <h2>Limits &amp; differences from JavaScript</h2>
+          <h3>Deliberately different</h3>
+          <ul>
+            <li><code>==</code> always compares strictly; there's no loose JavaScript-style equality.</li>
+            <li>
+              Maths with the wrong types (<code>"a" * 2</code>, <code>[] + 1</code>) is an error instead of giving
+              <code>NaN</code> or odd text.
+            </li>
+            <li>Dividing by zero is an error.</li>
+            <li>There is no <code>var</code>; use <code>vekku</code>.</li>
+            <li>Condition-first word order for <code>aanenkil</code> and <code>ullidatholam</code>.</li>
+            <li>Ranges (<code>muthal … vare</code>) include both ends.</li>
+          </ul>
+          <h3>Not in MalluScript yet</h3>
+          <ul>
+            <li>Classes, <code>new</code> and <code>this</code> (planned: <code>tharavadu</code>, <code>puthiya</code>, <code>ivan</code>)</li>
+            <li>Arrow functions <code>=></code> — use <code>pani (x) { … }</code></li>
+            <li><code>switch</code>, <code>do … while</code>, spread <code>...</code>, destructuring</li>
+            <li><code>async</code>/<code>await</code> (only <code>kaathirikku</code> pauses), modules/<code>import</code>, regular expressions, dates</li>
+          </ul>
+          <h3>Safety limits in the playground</h3>
+          <p>These apply in the browser. The <a href="#install"><code>mallu</code> command</a> has no time or output limit.</p>
+          <ul>
+            <li>A program can run for up to <strong>10 seconds</strong>. Time spent waiting for input or in <code>kaathirikku</code> doesn't count.</li>
+            <li>Function calls can be nested up to <strong>1000</strong> deep.</li>
+            <li>The output shows at most <strong>5000</strong> lines.</li>
+            <li>Built-in names like <code>parayu</code> can't be redefined at the top level.</li>
+          </ul>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="vocabulary">
+          <h2>Vocabulary</h2>
+          <p>Every Manglish word in the language, and what it means in plain Malayalam.</p>
+          <div class="vocab">
+            <dl>
+              <dt>vekku</dt><dd>keep, put</dd>
+              <dt>urappa</dt><dd>for sure, certain</dd>
+              <dt>aanenkil / enkil</dt><dd>if it is / if</dd>
+              <dt>allenkil</dt><dd>otherwise</dd>
+              <dt>ullidatholam</dt><dd>as long as</dd>
+              <dt>oro</dt><dd>each</dd>
+              <dt>muthal … vare</dt><dd>from … until</dd>
+              <dt>il</dt><dd>in</dd>
+              <dt>mathi</dt><dd>enough</dd>
+              <dt>vittekk</dt><dd>leave it</dd>
+              <dt>pani</dt><dd>work, job</dd>
+              <dt>thirichu</dt><dd>back, in return</dd>
+              <dt>sheri / thettu</dt><dd>right / wrong</dd>
+              <dt>onnumilla</dt><dd>nothing</dd>
+              <dt>ariyilla</dt><dd>don't know</dd>
+              <dt>um / allel / alla</dt><dd>and / or / not</dd>
+              <dt>nokku / pidi / eriyu</dt><dd>try (look) / catch / throw</dd>
+            </dl>
+            <dl>
+              <dt>parayu</dt><dd>say</dd>
+              <dt>chodikku</dt><dd>ask</dd>
+              <dt>sankhya</dt><dd>number</dd>
+              <dt>vaakku</dt><dd>word</dd>
+              <dt>neelam</dt><dd>length</dd>
+              <dt>tharam</dt><dd>type, kind</dd>
+              <dt>thakkol</dt><dd>key</dd>
+              <dt>bhagyam</dt><dd>luck</dd>
+              <dt>kaathirikku</dt><dd>wait</dd>
+              <dt>kanakku</dt><dd>maths, calculation</dd>
+              <dt>vasthu</dt><dd>thing (object)</dd>
+              <dt>pishaku</dt><dd>mistake, error</dd>
+              <dt>odikku / nirthu</dt><dd>run / stop</dd>
+              <dt>maykku</dt><dd>erase</dd>
+              <dt>kurippukal</dt><dd>notes</dd>
+              <dt>udaharanangal</dt><dd>examples</dd>
+            </dl>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <section id="how-it-works">
+          <h2>How it works</h2>
+          <p>
+            MalluScript runs entirely in your browser, with no server involved. Your code goes through four steps, and
+            the playground's compiler view shows two of them:
+          </p>
+          <ol class="pipeline">
+            <li><strong>Lexer</strong> — cuts the text into <em>tokens</em>: keywords, names, numbers, strings and symbols. (<em>Tokens</em> tab)</li>
+            <li>
+              <strong>Parser</strong> — arranges the tokens into a tree that shows the program's structure. It
+              understands Malayalam word order: it reads an expression first, then checks whether
+              <code>aanenkil</code> or <code>ullidatholam</code> follows.
+            </li>
+            <li>
+              <strong>Interpreter</strong> — walks the tree and runs it. It runs in a separate background thread (a Web
+              Worker), so a stuck program can never freeze the page.
+            </li>
+            <li>
+              <strong>JavaScript generator</strong> — turns the same tree into equivalent JavaScript, purely so you can
+              compare the two. (<em>JavaScript</em> tab)
+            </li>
+          </ol>
+          <p class="sign-off">Ini code ezhuthu, kidu aakku. 🥥</p>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/ui/docs.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,446 @@
+:root {
+  /* Dark theme, "Backwater night": deep kayal navy, logo yellow, cream */
+  color-scheme: dark;
+  --bg: #0b111c;
+  --panel: #101827;
+  --panel-2: #152034;
+  --editor-bg: #0e1522;
+  --border: #22314a;
+  --text: #ece4d0;
+  --text-dim: #b4ad9b;
+  --text-faint: #6f7d94;
+  --gold: #f7df1e; /* the logo yellow */
+  --gold-deep: #c4ae00;
+  --accent-text: #f7df1e; /* yellow used as text (titles, links, active tabs) */
+  --btn-primary-hover: #fbe94f;
+  --hairline: rgba(255, 255, 255, 0.045);
+  --output-bg: #0a101a;
+  --leaf: #4caf72;
+  --error: #f0705a;
+  --selection: rgba(247, 223, 30, 0.18);
+  --active-line: rgba(255, 255, 255, 0.025);
+
+  /* Code colours ("Kayal"): pink keywords, cool colours for the rest */
+  --code-text: #dfe6f3;
+  --syn-keyword: #ff7eb6;
+  --syn-atom: #ff9e64;
+  --syn-builtin: #5fd4f4;
+  --syn-function: #82aaff;
+  --syn-string: #a6e3a1;
+  --syn-number: #ff9e64;
+  --syn-comment: #5d6b85;
+  --syn-property: #c6b8ff;
+  --syn-operator: #8fa3c2;
+
+  --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 10px;
+}
+
+
+/* Light theme: coconut-flesh white, same yellow, deeper code colours */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f6fa;
+  --panel: #ffffff;
+  --panel-2: #eef1f6;
+  --editor-bg: #ffffff;
+  --border: #d7dce7;
+  --text: #1c2433;
+  --text-dim: #4a5568;
+  --text-faint: #8590a3;
+  --gold: #f7df1e;
+  --gold-deep: #a68d00;
+  --accent-text: #7d6600;
+  --btn-primary-hover: #ffe83d;
+  --leaf: #2b8a3e;
+  --error: #d6402b;
+  --selection: rgba(247, 223, 30, 0.42);
+  --active-line: rgba(15, 23, 42, 0.035);
+  --hairline: rgba(15, 23, 42, 0.07);
+  --output-bg: #f8f9fc;
+
+  --code-text: #1f2937;
+  --syn-keyword: #d6336c;
+  --syn-atom: #d9480f;
+  --syn-builtin: #0b7e95;
+  --syn-function: #3b5bdb;
+  --syn-string: #2b8a3e;
+  --syn-number: #d9480f;
+  --syn-comment: #8a94a6;
+  --syn-property: #7048e8;
+  --syn-operator: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+a {
+  color: var(--accent-text);
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--mono);
+}
+
+.faint {
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- header with a kasavu (gold saree border) stripe ---------- */
+
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px 16px;
+  background: var(--panel);
+  flex-wrap: wrap;
+}
+
+.topbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background:
+    linear-gradient(var(--gold), var(--gold)) top / 100% 2px no-repeat,
+    linear-gradient(var(--gold-deep), var(--gold-deep)) bottom / 100% 1px no-repeat;
+  opacity: 0.9;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+/* Title and tagline fill exactly the logo's height: the title's top lines up
+   with the logo's top, the tagline's bottom with the logo's bottom. */
+.brand > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 36px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 23px;
+  letter-spacing: -0.2px;
+  color: var(--gold); /* the logo yellow, in both themes */
+}
+
+.tagline {
+  margin: 0;
+  font-size: 9.5px;
+  line-height: 10px;
+  letter-spacing: 0.1px;
+  color: var(--text-dim);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- buttons ---------- */
+
+.btn,
+.select-wrap select {
+  text-decoration: none;
+  display: inline-block;
+  -webkit-tap-highlight-color: transparent;
+  font: 600 13.5px var(--sans);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--panel-2);
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.05s;
+}
+
+.btn:hover,
+.select-wrap select:hover {
+  border-color: var(--gold-deep);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible,
+.select-wrap select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.btn.primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #111111;
+}
+
+.btn.primary:hover {
+  background: var(--btn-primary-hover);
+}
+
+.btn.danger {
+  background: transparent;
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.btn.small {
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+
+.select-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.select-wrap select {
+  appearance: none;
+  padding-right: 34px;
+}
+
+/* chevron for the dropdown, drawn with a mask so it takes the theme's colour */
+.select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  pointer-events: none;
+  background: var(--text-dim);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- icons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-filled {
+  fill: currentColor;
+  stroke-width: 1.5;
+  width: 13px;
+  height: 13px;
+}
+
+.btn.small {
+  gap: 5px;
+}
+
+.btn.small .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.btn.small .icon-filled {
+  width: 11px;
+  height: 11px;
+}
+
+.btn .icon:not(.icon-filled) {
+  opacity: 0.85;
+}
+
+
+/* ---------- light / dark switch ---------- */
+
+.theme-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 60px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.theme-switch:hover {
+  border-color: var(--gold-deep);
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* The knob sits left for light, right for dark, and shows the current theme's icon. */
+.theme-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  display: grid;
+  place-items: center;
+  transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.theme-switch[aria-checked='true'] .theme-switch-knob {
+  transform: translateX(28px);
+}
+
+.theme-switch-knob svg {
+  grid-area: 1 / 1;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: #111111;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.15s;
+}
+
+.theme-switch-knob .icon-sun circle,
+.theme-switch-knob .icon-moon path {
+  fill: #111111;
+}
+
+.theme-switch[aria-checked='true'] .icon-sun,
+.theme-switch[aria-checked='false'] .icon-moon {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch-knob {
+    transition: none;
+  }
+}
+
+/* ---------- compact header controls ---------- */
+
+.topbar .actions {
+  gap: 6px;
+}
+
+.topbar .actions .btn,
+.topbar .actions .select-wrap select {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+.topbar .actions .btn {
+  gap: 6px;
+}
+
+.topbar .actions .select-wrap select {
+  padding-right: 28px;
+}
+
+.topbar .actions .select-wrap::after {
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+}
+
+.topbar .actions .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.topbar .actions .icon-filled {
+  width: 10px;
+  height: 10px;
+}
+
+.topbar .theme-switch {
+  width: 46px;
+  height: 26px;
+}
+
+.topbar .theme-switch-knob {
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+}
+
+.topbar .theme-switch[aria-checked='true'] .theme-switch-knob {
+  transform: translateX(20px);
+}
+
+.topbar .theme-switch-knob svg {
+  width: 12px;
+  height: 12px;
+}

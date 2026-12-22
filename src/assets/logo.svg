@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="MalluScript">
+  <!--
+    A yellow block (like the JS logo) with a half coconut cut out of it:
+    the shell and the hole are see-through, the ring of flesh stays yellow.
+    In the mask, white keeps the yellow and black cuts it away.
+  -->
+  <defs>
+    <mask id="coconut-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <g transform="translate(124 104) rotate(-32) scale(1.6)">
+        <!-- shell -->
+        <path d="M -52 0 A 52 64 0 0 0 52 0 Z" fill="#000"/>
+        <!-- rim -->
+        <ellipse cx="0" cy="0" rx="52" ry="31" fill="#000"/>
+        <!-- ring of flesh stays -->
+        <ellipse cx="0" cy="0" rx="45" ry="25" fill="#fff"/>
+        <!-- the hole -->
+        <ellipse cx="0" cy="1" rx="36" ry="18" fill="#000"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="256" height="256" fill="#f7df1e" mask="url(#coconut-cut)"/>
+</svg>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MalluScript — a tiny programming language with Manglish keywords. Code ezhuthu, Malayalathil!" />
+    <meta name="theme-color" content="#0b111c" />
+    <link rel="icon" type="image/svg+xml" href="./src/assets/logo.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <script>
+      // Pick the theme before the page is drawn, so it never flashes the wrong one.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('malluscript:theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <title>MalluScript Playground</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img class="logo" src="./src/assets/logo.svg" alt="" width="36" height="36" />
+        <div>
+          <h1>MalluScript</h1>
+          <p class="tagline">Code ezhuthu, Malayalathil.</p>
+        </div>
+      </div>
+      <nav class="actions">
+        <label class="select-wrap">
+          <span class="sr-only">Udaharanangal (examples)</span>
+          <select id="examples"></select>
+        </label>
+        <button id="cheatsheet-btn" class="btn ghost" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h5.5A3.5 3.5 0 0 1 12 8.5V20a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-5.5A3.5 3.5 0 0 0 12 8.5V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg>Kurippukal</button>
+        <a class="btn ghost" href="./docs.html" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>Docs</a>
+        <button id="share-btn" class="btn ghost" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13.5a4.5 4.5 0 0 0 6.8.5l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.6 1.6"/><path d="M14 10.5a4.5 4.5 0 0 0-6.8-.5l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6"/></svg>Share</button>
+        <button id="theme-btn" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Dark theme">
+          <span class="theme-switch-knob" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="pane editor-pane" aria-label="Code editor">
+        <div class="pane-head">
+          <span class="file-name">main.ms</span>
+          <div class="run-controls">
+            <span class="kbd-hint"><kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+            <button id="stop-btn" class="btn danger" type="button" hidden><svg class="icon icon-filled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Nirthu</button>
+            <button id="run-btn" class="btn primary" type="button"><svg class="icon icon-filled" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg>Odikku</button>
+          </div>
+        </div>
+        <div id="editor" class="editor"></div>
+      </section>
+
+      <div class="splitter splitter-x" role="separator" aria-orientation="vertical" aria-label="Resize editor and output" tabindex="0"></div>
+
+      <section class="side">
+        <section class="pane console-pane" aria-label="Output">
+          <div class="pane-head">
+            <span>Output</span>
+            <div class="run-controls">
+              <span id="status" class="status"></span>
+              <button id="clear-btn" class="btn ghost small" type="button">Maykku</button>
+            </div>
+          </div>
+          <div id="console" class="console" role="log" aria-live="polite"></div>
+        </section>
+
+        <div class="splitter splitter-y" role="separator" aria-orientation="horizontal" aria-label="Resize output and compiler view" tabindex="0"></div>
+
+        <section class="pane compiler-pane" aria-label="Compiler view">
+          <div id="compiler" class="compiler"></div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="cheatsheet" class="cheatsheet">
+      <div class="cheatsheet-head">
+        <h2>MalluScript Kurippukal <span class="faint">(cheat sheet)</span></h2>
+        <button class="btn ghost small" type="button" data-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div id="cheatsheet-body"></div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
