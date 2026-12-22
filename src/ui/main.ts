@@ -180,7 +180,7 @@ $('clear-btn').addEventListener('click', () => {
 // ---------- examples dropdown ----------
 
 examplesEl.innerHTML =
-  '<option value="" disabled selected>Udaharanangal (examples)</option>' +
+  '<option value="" disabled selected>Udaharanangal (exambles)</option>' +
   examples.map((ex) => `<option value="${ex.id}">${ex.title}</option>`).join('');
 examplesEl.addEventListener('change', () => {
   const ex = examples.find((x) => x.id === examplesEl.value);
