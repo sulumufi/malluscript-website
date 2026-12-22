@@ -1,13 +1,38 @@
 @import './theme.css';
 
-html,
-body {
-  height: 100%;
-}
-
-body {
+/* The app (header + panels) fills exactly one screen. The credits footer sits below
+   it, so it only shows when someone scrolls to the very bottom. */
+.app {
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+/* Playground: one slim line (credit, divider, icons) */
+.site-footer-inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 10px 14px 12px;
+  font-size: 11.5px;
+}
+
+.site-footer-inline .social {
+  gap: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.site-footer-inline .social a {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.site-footer-inline .social svg {
+  width: 12px;
+  height: 12px;
 }
 
 /* ---------- layout ---------- */
@@ -525,7 +550,7 @@ kbd {
 /* ---------- small screens ---------- */
 
 @media (max-width: 900px) {
-  body {
+  .app {
     height: auto;
   }
   .layout {

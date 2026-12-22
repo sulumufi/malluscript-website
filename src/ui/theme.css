@@ -492,11 +492,9 @@ kbd {
   gap: 8px;
 }
 
-.site-footer .heart {
-  display: inline-block;
-  margin: 0 0.18em 0 0.32em;
-  font-size: 0.85em;
-  line-height: 1;
+.site-footer .sneham {
+  color: var(--text-dim);
+  font-style: italic;
 }
 
 .site-footer .social a {
