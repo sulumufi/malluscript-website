@@ -145,7 +145,14 @@ function runCode() {
     }
   };
   w.onerror = (err) => {
-    addLine(`Worker pishaku: ${err.message}`, 'error');
+    err.preventDefault();
+    // No message means the worker script itself didn't load (network, redirect, old cached page).
+    addLine(
+      err.message
+        ? `Worker pishaku: ${err.message}`
+        : 'Code odikkan pattiyilla: the runner could not load. Reload the page and try again.',
+      'error',
+    );
     setRunning(false);
   };
   w.postMessage({ type: 'run', source: editor.state.doc.toString() } satisfies ToWorker);

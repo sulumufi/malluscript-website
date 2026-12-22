@@ -84,6 +84,14 @@ body {
   font-family: var(--sans);
 }
 
+/* Stop phones (iOS Safari, Android Chrome "font boosting") from enlarging some
+   blocks of text on their own: the editor's long lines got bigger than the
+   JavaScript panel's. Pinch-zoom still works. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 a {
   color: var(--accent-text);
 }
