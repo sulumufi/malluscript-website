@@ -8,6 +8,7 @@ import { REFERENCE, type RefEntry } from './reference';
 import './docs.css';
 import { ICONS } from './icons';
 import { initThemeToggle } from './themeToggle';
+import { initAnalytics } from './analytics';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -193,3 +194,5 @@ toc.addEventListener('click', (e) => {
 });
 
 initThemeToggle(document.getElementById('theme-btn') as HTMLButtonElement);
+
+initAnalytics();

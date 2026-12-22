@@ -8,6 +8,7 @@ import MalluWorker from './worker?worker';
 import './style.css';
 import { ICONS } from './icons';
 import { initSplitters } from './splitters';
+import { initAnalytics } from './analytics';
 import { initThemeToggle } from './themeToggle';
 
 // ---------- elements ----------
@@ -241,3 +242,5 @@ dialog.addEventListener('click', (e) => {
 
 initThemeToggle(document.getElementById('theme-btn') as HTMLButtonElement);
 initSplitters();
+
+initAnalytics();
