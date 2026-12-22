@@ -106,14 +106,11 @@ function setRunning(running: boolean) {
   if (running) statusEl.textContent = 'Odikkondirikkunnu…';
 }
 
-const isNarrow = window.matchMedia('(max-width: 900px)');
-
 function runCode() {
   worker?.terminate();
   clearConsole();
   setRunning(true);
-  // On phones the output sits below the editor, so bring it into view.
-  if (isNarrow.matches) consoleEl.closest('.pane')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // No auto-scroll on run: on phones the page stays on main.ms, and the output is just below.
 
   const w = new MalluWorker();
   worker = w;
@@ -169,7 +166,7 @@ function stopCode() {
   statusEl.textContent = 'Nirthi';
 }
 
-runBtn.addEventListener('click', runCode);
+runBtn.addEventListener('click', () => runCode());
 stopBtn.addEventListener('click', stopCode);
 $('clear-btn').addEventListener('click', () => {
   clearConsole();
@@ -190,6 +187,7 @@ examplesEl.addEventListener('change', () => {
   clearTimeout(compileTimer);
   compilerView.update(compile(ex.code));
   history.replaceState(null, '', location.pathname);
+  editor.scrollDOM.scrollTop = 0;
   runCode();
 });
 
