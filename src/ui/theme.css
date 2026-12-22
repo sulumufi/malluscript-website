@@ -492,9 +492,9 @@ kbd {
   gap: 8px;
 }
 
+/* "Sneham" (love) in the same red as the ❤️ emoji next to it, in both themes */
 .site-footer .sneham {
-  color: var(--text-dim);
-  font-style: italic;
+  color: #f0353f;
 }
 
 .site-footer .social a {
@@ -531,4 +531,11 @@ kbd {
 .npm-icon {
   fill: #cb3837;
   border-radius: 2px;
+}
+
+.site-footer .heart {
+  display: inline-block;
+  font-size: 0.85em;
+  line-height: 1;
+  margin-right: -0.15em; /* the emoji has extra space on its right; keep the comma close */
 }
